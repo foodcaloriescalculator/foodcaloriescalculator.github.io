@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Food label and recipe calculator</title>
+<meta name="description" content="Copy the numbers from food labels, enter how much you used, and get totals for the recipe and each portion. Checks labels and converts kcal and kJ.">
+<link rel="canonical" href="https://foodcaloriescalculator.github.io/">
+<meta property="og:title" content="Food label and recipe calculator">
+<meta property="og:description" content="Turn food label numbers into totals for a recipe and each portion.">
+<meta property="og:url" content="https://foodcaloriescalculator.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff' stroke='%23000' stroke-width='4'/%3E%3Cpath d='M6 9h20' stroke='%23000' stroke-width='5'/%3E%3Cpath d='M6 16h20M6 21h20M6 26h12' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Food label and recipe calculator</h1><p>Copy the numbers from each label and enter how much you used.</p></header>
+<main>
+<div>
+  <div id="items"></div>
+  <div class="acts"><button type="button" id="add" class="main">Add ingredient</button><button type="button" id="example">Load an example</button><button type="button" id="clear">Clear all</button></div>
+</div>
+<aside aria-labelledby="rt">
+  <h2 id="rt">Recipe facts</h2>
+  <div class="split"><div><label for="portions">Portions</label><input id="portions" inputmode="decimal" value="1" autocomplete="off"></div>
+  <div><label for="weight">Finished weight, g (optional)</label><input id="weight" inputmode="decimal" autocomplete="off"></div></div>
+  <div aria-live="polite">
+  <p class="err" id="rerr"></p>
+  <table id="facts"><thead><tr><td></td><th scope="col">Portion</th><th scope="col">Recipe</th><th scope="col" id="h100">100 g</th></tr></thead><tbody></tbody></table>
+  <p id="flags"></p></div>
+  <button type="button" id="copy">Copy as text</button>
+</aside>
+</main>
+<section class="low">
+  <div><h2>kcal and kJ</h2>
+  <div class="split"><div><label for="ckcal">kcal</label><input id="ckcal" inputmode="decimal" value="100" autocomplete="off"></div><div><label for="ckj">kJ</label><input id="ckj" inputmode="decimal" autocomplete="off"></div></div>
+  <p id="cerr" class="err" role="status"></p><p>1 kcal is 4.184 kJ. Many labels print both, so make sure the unit you pick matches the number.</p></div>
+  <div><h2>What the label check does</h2>
+  <p>It multiplies carbohydrate by 4, protein by 4, fat by 9 and alcohol by 7, then compares the sum with the energy printed on the label.</p>
+  <p>A gap doesn't mean the label is wrong. Fiber and some sweeteners carry less energy, labels are rounded, and some countries leave fiber out of the carbohydrate figure.</p>
+  <p>Results are only as good as the labels. Cooking changes weight and can lose fat or alcohol, which this doesn't model.</p></div>
+</section>
+<footer><p>There's no built-in food database. Your numbers stay in this browser. <a href="https://github.com/foodcaloriescalculator/foodcaloriescalculator.github.io">Code on GitHub</a></p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
