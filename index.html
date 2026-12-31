@@ -11,8 +11,16 @@
 <meta property="og:url" content="https://foodcaloriescalculator.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff' stroke='%23000' stroke-width='4'/%3E%3Cpath d='M6 9h20' stroke='%23000' stroke-width='5'/%3E%3Cpath d='M6 16h20M6 21h20M6 26h12' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js" defer></script>
 </head>
 <body>
+<!-- guide:bar -->
+<div class="gd-bar" role="navigation" aria-label="About this site">
+<p><strong>foodcaloriescalculator</strong> <span>Turn the numbers on food labels into totals for your own recipe.</span></p>
+<div><button type="button" data-goto="gd-what">What it is</button><button type="button" data-goto="gd-how">How it works</button><button type="button" data-goto="gd-examples">Examples</button><button type="button" data-goto="gd-questions">Questions</button><a href="https://github.com/foodcaloriescalculator/foodcaloriescalculator.github.io">GitHub</a></div>
+</div>
+<!-- /guide:bar -->
 <header><h1>Food label and recipe calculator</h1><p>Copy the numbers from each label and enter how much you used.</p></header>
 <main>
 <div>
@@ -39,6 +47,35 @@
   <p>A gap doesn't mean the label is wrong. Fiber and some sweeteners carry less energy, labels are rounded, and some countries leave fiber out of the carbohydrate figure.</p>
   <p>Results are only as good as the labels. Cooking changes weight and can lose fat or alcohol, which this doesn't model.</p></div>
 </section>
+<!-- guide -->
+<div class="gd" role="region" aria-label="Guide">
+<div class="gd-sec" id="gd-what" tabindex="-1"><h2>What does it calculate?</h2><div>
+<p class="gd-lead">A food label tells you what is in 100 grams, or in one serving. Your dinner is made of odd amounts of several foods, shared between a few people. This page does the sums in between, giving energy, fat, carbohydrate and protein for the whole dish and for each portion.</p>
+<p>It uses only the numbers you copy from your own packets, so there is no database to be out of date. It also checks each label for slips, such as reading the kJ figure as kcal, which makes a food look about four times as rich as it is.</p>
+<h3>Who it’s for</h3>
+<ul><li>Home cooks who want figures for their own dishes</li><li>People logging meals that have no barcode</li><li>Small food makers doing a first rough count</li></ul></div></div>
+<div class="gd-sec" id="gd-how" tabindex="-1"><h2>How it works</h2>
+<ol><li><h3>Copy one label</h3><p>Choose whether the figures are per 100 g or per serving, then type them in.</p></li>
+<li><h3>Enter how much you used</h3><p>Use grams, or a number of servings.</p></li>
+<li><h3>Add the other ingredients</h3><p>Totals build up as you go. Blank values are counted as 0, and the page says which.</p></li>
+<li><h3>Set the portions</h3><p>Weigh the finished dish if you also want figures per 100 g.</p></li></ol></div>
+<div class="gd-sec" id="gd-examples" tabindex="-1"><h2>Examples</h2><div class="gd-exs">
+<div class="gd-ex"><h3>Porridge for four</h3><p class="gd-l">You enter</p><pre tabindex="0">200 g oats at 370 kcal per 100 g
+500 g milk at 47 kcal per 100 g
+4 portions</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">Whole pot: 975 kcal
+Each portion: about 244 kcal</pre><p>740 from the oats and 235 from the milk.</p></div>
+<div class="gd-ex"><h3>A slip the label check catches</h3><p class="gd-l">You enter</p><pre tabindex="0">1,570 kcal per 100 g
+Carbs 60 g, protein 13 g, fat 7 g</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">The nutrients add up to about 355 kcal.
+You probably typed the kJ figure.</pre><p>60 × 4 + 13 × 4 + 7 × 9 = 355.</p></div></div></div>
+<div class="gd-sec" id="gd-questions" tabindex="-1"><h2>Questions</h2><div>
+<h3>Why doesn’t it look up foods for me?</h3>
+<p>The same food differs between brands. The packet in your hand is the better source.</p>
+<h3>My label fails the check. Is it wrong?</h3>
+<p>Not always. Fiber, some sweeteners and rounding all cause gaps. Read the numbers once more, and if they match the packet, carry on.</p>
+<h3>Does cooking change the result?</h3>
+<p>Boiling off water changes the weight, which you can enter. Fat left in the pan or alcohol that evaporates isn’t modelled.</p></div></div>
+</div>
+<!-- /guide -->
 <footer><p>There's no built-in food database. Your numbers stay in this browser. <a href="https://github.com/foodcaloriescalculator/foodcaloriescalculator.github.io">Code on GitHub</a></p></footer>
 <script type="module" src="app.js"></script>
 </body>
